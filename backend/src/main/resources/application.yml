@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: forge-backend
+
+server:
+  # The API has no authentication yet, so it must not be reachable from the network.
+  address: 127.0.0.1
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
