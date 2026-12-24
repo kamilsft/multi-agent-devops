@@ -89,7 +89,9 @@ stateDiagram-v2
     TESTING --> SCANNING
     TESTING --> REPAIRING: tests failed
     REPAIRING --> BUILDING: patch applied
-    REPAIRING --> FAILED: attempts exhausted
+    REPAIRING --> FAILED: no usable patch
+    BUILDING --> FAILED: repair attempts exhausted
+    TESTING --> FAILED: repair attempts exhausted
     SCANNING --> PACKAGING
     SCANNING --> FAILED: threshold exceeded
     PACKAGING --> DEPLOYING
@@ -111,6 +113,9 @@ Three rules apply to every active state and are left out of the diagram:
   or `VERIFYING` the run goes to `ROLLING_BACK` instead, which does nothing if the old release is still running.
 - **Cancellation.** The current container is stopped and the run ends in `CANCELLED`. Once deployment has started,
   cancelling goes through `ROLLING_BACK` first. Cancelling during `ROLLING_BACK` is refused.
+
+Callers never set a status. They report an event (step completed, failed, cancelled) and `Run` derives the next
+status, so an illegal jump cannot be expressed.
 
 A project without tests passes `TESTING` with the result `NO_TESTS`. `SCANNING` arrives after the MVP; until then
 the transition is `TESTING -> PACKAGING`.
@@ -235,7 +240,7 @@ erDiagram
 | Table | Key columns |
 |---|---|
 | `projects` | `id`, `repo_url` (unique), `name`, `created_at` |
-| `runs` | `id`, `project_id`, `kind`, `target_deployment_id`, `commit_sha`, `environment`, `status`, `resume_status`, `repair_attempts`, `failure_reason`, `idempotency_key` (unique), `next_attempt_at`, `lease_owner`, `lease_until`, `version`, timestamps |
+| `runs` | `id`, `project_id`, `kind`, `target_deployment_id`, `commit_sha`, `environment`, `status`, `resume_status`, `repair_attempts`, `cancel_requested`, `failure_reason`, `idempotency_key` (unique), `next_attempt_at`, `lease_owner`, `lease_until`, `version`, timestamps |
 | `run_steps` | `id`, `run_id`, `type`, `attempt`, `status`, `result` jsonb, `error`, timestamps; unique (`run_id`, `type`, `attempt`) |
 | `actions` | `id`, `run_id`, `step_id`, `agent`, `tool`, `arguments` jsonb, `fingerprint`, `decision`, `reason`, `status`, `outcome` jsonb, timestamps |
 | `approvals` | `id`, `action_id` (unique), `status`, `decided_by`, `decided_at`, `expires_at`, `consumed_at` |

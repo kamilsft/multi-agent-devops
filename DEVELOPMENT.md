@@ -51,3 +51,7 @@ Nothing is pushed without the owner's approval.
   that a workspace is untrusted once a build has run in it.
 - **0.2** GitHub Actions runs `./mvnw verify` on JDK 21 for pull requests and `main`. The workflow token is
   read-only, because a pull request can contain any code.
+
+### Milestone 1
+- **1.1** `Run` is an immutable record holding the state machine, with no Spring or database code. Writing it showed
+  that a cancelled deployment must remember the cancellation while it rolls back, hence `cancel_requested`.
