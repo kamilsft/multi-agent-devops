@@ -25,11 +25,12 @@ curl http://127.0.0.1:8080/actuator/health
 
 ## Workflow
 
-1. Take one task from `TODO.md`.
+1. Take one task from `TODO.md` and create a branch for it from `main`.
 2. Write a failing test, make it pass, then clean up.
 3. Run `./mvnw verify`.
 4. Commit one logical change with a short message. Documentation that records a decision goes with the work.
 5. Tick the task in `TODO.md`.
+6. Open a pull request and merge it once CI is green. Do not squash; the small commits are kept.
 
 Nothing is pushed without the owner's approval.
 
@@ -48,3 +49,5 @@ Nothing is pushed without the owner's approval.
   yet, and only the `health` actuator endpoint is exposed. Tests cover both. A design review before the first
   domain code added recovery runs, rules for denial, faults and cancellation, crash-safe approvals, and the rule
   that a workspace is untrusted once a build has run in it.
+- **0.2** GitHub Actions runs `./mvnw verify` on JDK 21 for pull requests and `main`. The workflow token is
+  read-only, because a pull request can contain any code.

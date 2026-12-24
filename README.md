@@ -1,5 +1,7 @@
 # FORGE
 
+[![CI](https://github.com/kamilsft/multi-agent-devops/actions/workflows/ci.yml/badge.svg)](https://github.com/kamilsft/multi-agent-devops/actions/workflows/ci.yml)
+
 A multi-agent system that takes a GitHub repository and builds, tests, repairs and deploys it.
 
 > **Status: early development.** Only the backend skeleton exists. The pipeline described below is the design
