@@ -4,7 +4,7 @@ A ticked box means implemented, tested and committed. Milestones 0-5 are the MVP
 
 ## 0. Foundation
 - [x] 0.1 Backend skeleton, health endpoint, project documents
-- [ ] 0.2 CI: build and test on every push
+- [x] 0.2 CI: build and test pull requests and `main`
 
 ## 1. Run lifecycle
 - [ ] 1.1 Run state machine as plain Java, with transition tests
