@@ -7,7 +7,7 @@ A ticked box means implemented, tested and committed. Milestones 0-5 are the MVP
 - [x] 0.2 CI: build and test pull requests and `main`
 
 ## 1. Run lifecycle
-- [ ] 1.1 Run state machine as plain Java, with transition tests
+- [x] 1.1 Run state machine as plain Java, with transition tests
 - [ ] 1.2 PostgreSQL with a generated password, Flyway, `projects` and `runs`, Testcontainers tests
 - [ ] 1.3 `POST /runs`, `GET /runs`, repository URL validation, problem-details errors
 - [ ] 1.4 API token authentication
